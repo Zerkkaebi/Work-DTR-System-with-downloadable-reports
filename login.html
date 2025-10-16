@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jacolbe's Lechon DTR - Login</title>
+    <link rel="stylesheet" href="login.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="forms-container">
+            <div class="forms-wrapper">
+                <!-- Login Form -->
+                <form id="loginForm" class="form active">
+                    <h2>Welcome Back</h2>
+                    <p class="subtitle">Login to Jacolbe's Lechon DTR System</p>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="loginEmail" placeholder="Email Address" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                        <i class="fas fa-eye toggle-password"></i>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <label>
+                            <input type="checkbox" id="rememberMe">
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">Login</button>
+                    
+                    <p class="switch-form">
+                        Don't have an account? 
+                        <a href="#" id="showSignup">Sign up</a>
+                    </p>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="signupForm" class="form">
+                    <h2>Create Account</h2>
+                    <p class="subtitle">Join Jacolbe's Lechon DTR System</p>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="signupName" placeholder="Full Name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <i class="fas fa-id-card"></i>
+                        <input type="text" id="employeeId" placeholder="Employee ID" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="signupEmail" placeholder="Email Address" required>
+                    </div>
+
+                    <div class="input-group">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="signupPhone" placeholder="Phone Number" required>
+                    </div>
+
+                    <div class="input-group">
+                        <i class="fas fa-building"></i>
+                        <select id="department" required title="Select your department">
+                            <option value="">Select Department</option>
+                            <option value="kitchen">Kitchen Operations</option>
+                            <option value="service">Service Staff</option>
+                            <option value="delivery">Delivery</option>
+                            <option value="admin">Administration</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="signupPassword" placeholder="Password" required>
+                        <i class="fas fa-eye toggle-password"></i>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                        <i class="fas fa-eye toggle-password"></i>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">Sign Up</button>
+                    
+                    <p class="switch-form">
+                        Already have an account? 
+                        <a href="#" id="showLogin">Login</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Side Banner -->
+        <div class="banner">
+            <div class="banner-content">
+                <img src="https://via.placeholder.com/150" alt="Jacolbe's Lechon Logo" class="logo">
+                <h1>Jacolbe's Lechon</h1>
+                <p>Employee Daily Time Record System</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div id="alertModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <p id="modalMessage"></p>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html> 

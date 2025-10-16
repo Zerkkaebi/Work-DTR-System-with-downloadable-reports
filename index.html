@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee DTR System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>Jacolbe's Lechon Online DTR</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li data-page="profile">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </li>
+                <li data-page="attendance">
+                    <i class="fas fa-clock"></i>
+                    <span>Attendance</span>
+                </li>
+                <li data-page="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="current-time">
+                    <span id="current-date"></span>
+                    <span id="current-time"></span>
+                </div>
+                <div class="user-info">
+                    <span id="user-name">John Doe</span>
+                    <img src="https://via.placeholder.com/40" alt="User Avatar" class="avatar">
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="page active">
+                <h1>Dashboard</h1>
+                <div class="quick-actions">
+                    <button id="time-in" class="action-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Time In
+                    </button>
+                    <button id="time-out" class="action-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Time Out
+                    </button>
+                </div>
+                <div class="status-cards">
+                    <div class="card">
+                        <h3>Today's Status</h3>
+                        <p id="today-status">Not Timed In</p>
+                    </div>
+                    <div class="card">
+                        <h3>Today's Hours</h3>
+                        <p id="daily-hours">0 hours</p>
+                    </div>
+                    <div class="card">
+                        <h3>Attendance Rate</h3>
+                        <p id="attendance-rate">0%</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="page">
+                <h1>Employee Profile</h1>
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <img src="https://via.placeholder.com/150" alt="Profile Picture" class="profile-picture">
+                        <div class="profile-info">
+                            <h2 id="profile-name">Juan dela Cruz</h2>
+                            <p id="employee-id">ID: LCH001</p>
+                            <p id="department">Department: Kitchen Operations</p>
+                        </div>
+                    </div>
+                    <div class="profile-details">
+                        <div class="info-group">
+                            <h3>Personal Information</h3>
+                            <div class="info-item">
+                                <label>Email:</label>
+                                <span>juan.delacruz@jacolbelechon.com</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Phone:</label>
+                                <span>+63 912 345 6789</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Position:</label>
+                                <span>Head Roaster</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Work Schedule:</label>
+                                <span>8:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Years of Service:</label>
+                                <span>3 years</span>
+                            </div>
+                        </div>
+                        <div class="info-group">
+                            <h3>Skills & Certifications</h3>
+                            <div class="info-item">
+                                <label>Specialization:</label>
+                                <span>Traditional Cebu Lechon Roasting</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Certifications:</label>
+                                <span>Food Safety and Handling, HACCP Certified</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Additional Skills:</label>
+                                <span>Spice Mixing, Meat Preparation, Team Leadership</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Attendance Section -->
+            <section id="attendance" class="page">
+                <h1>Attendance</h1>
+                <div class="attendance-container">
+                    <div class="attendance-header">
+                        <input type="date" id="attendance-date" aria-label="Select date" title="Select date to view attendance">
+                        <select id="attendance-filter" aria-label="Filter attendance records" title="Filter attendance records">
+                            <option value="all">All Records</option>
+                            <option value="present">Present</option>
+                            <option value="absent">Absent</option>
+                            <option value="late">Late</option>
+                        </select>
+                    </div>
+                    <div class="attendance-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time In</th>
+                                    <th>Time Out</th>
+                                    <th>Total Hours</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendance-records">
+                                <!-- Attendance records will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="page">
+                <h1>Reports</h1>
+                <div class="reports-container">
+                    <div class="history-filters">
+                        <div class="date-range">
+                            <input type="date" id="history-start-date" aria-label="Start date" title="Select start date">
+                            <span>to</span>
+                            <input type="date" id="history-end-date" aria-label="End date" title="Select end date">
+                        </div>
+                        <button id="export-history" class="action-btn">
+                            <i class="fas fa-download"></i>
+                            Export
+                        </button>
+                    </div>
+                    <div class="report-cards">
+                        <div class="report-card full-width">
+                            <h3>Attendance History</h3>
+                            <div class="history-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Time In</th>
+                                            <th>Time Out</th>
+                                            <th>Total Hours</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="history-records">
+                                        <!-- History records will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="report-card full-width">
+                            <h3>Attendance Summary</h3>
+                            <div class="summary-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Present Days</span>
+                                    <span class="stat-value" id="present-days">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Absent Days</span>
+                                    <span class="stat-value" id="absent-days">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Late Days</span>
+                                    <span class="stat-value" id="late-days">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="report-card full-width">
+                            <h3>Monthly Overview</h3>
+                            <div class="report-chart">
+                                <canvas id="monthly-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html> 
